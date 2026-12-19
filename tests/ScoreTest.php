@@ -26,6 +26,14 @@ final class ScoreTest extends TestCase
         self::assertStringContainsString('100 / 1000', Score::render('demo', 'range', $counts));
     }
 
+    public function testBadgePreviewMatchesTheCopyableMarkdown(): void
+    {
+        $summary = Score::render('demo', 'range', array_fill_keys(self::METRICS, 0));
+        $badge = '[![GitHub Score for @demo](https://img.shields.io/badge/GitHub_Score-0%2F1000-167865)](https://github.com/ozhantr/github-score)';
+        self::assertStringContainsString("\n\n$badge\n\n", $summary);
+        self::assertStringContainsString("```md\n$badge\n```", $summary);
+    }
+
     public function testMissingMetricsAreNotZeros(): void
     {
         $this->expectException(RuntimeException::class);
