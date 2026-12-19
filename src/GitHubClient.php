@@ -6,7 +6,7 @@ namespace Score;
 
 final class GitHubClient
 {
-    /** @return array<string,mixed> */
+    /** @return array{total_count:int, items:array<mixed>} */
     private function search(string $query, int $page = 1, bool $commits = false): array
     {
         $endpoint = $commits ? 'commits' : 'issues';
@@ -20,7 +20,7 @@ final class GitHubClient
             || !is_int($data['total_count'] ?? null) || !is_array($data['items'] ?? null)) {
             throw new \RuntimeException('Incomplete search. No score was generated.');
         }
-        return $data;
+        return ['total_count' => $data['total_count'], 'items' => $data['items']];
     }
 
     /** @return array<string,int> */
@@ -40,6 +40,9 @@ final class GitHubClient
                 throw new \RuntimeException('PR search exceeded 1,000 results or changed during pagination.');
             }
             foreach ($data['items'] as $item) {
+                if (!is_array($item)) {
+                    throw new \RuntimeException('Expected a pull request object.');
+                }
                 $repo = $item['repository_url'] ?? null;
                 $date = $item['created_at'] ?? null;
                 $id = $item['id'] ?? null;
