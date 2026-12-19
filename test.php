@@ -23,13 +23,16 @@ if (str_contains($params['q'], 'is:merged')) {
             'created_at' => $i === 101 ? '2026-02-01' : '2026-01-01'];
     }
 }
+if ($mode === 'malformed') {
+    $items[0] = 'invalid';
+}
 echo json_encode(['items' => $items, 'total_count' => $total, 'incomplete_results' => $mode === 'partial']);
 MOCK);
 chmod($dir . '/gh', 0700);
 putenv('PATH=' . $dir . ':' . dirname(PHP_BINARY) . ':' . getenv('PATH'));
 try {
     $client = new Score\GitHubClient();
-    foreach (['partial', 'duplicate', 'overflow', 'normal'] as $mode) {
+    foreach (['malformed', 'partial', 'duplicate', 'overflow', 'normal'] as $mode) {
         putenv("MODE=$mode");
         try {
             $counts = $client->collect('demo', '2026-01-01..2026-02-15');

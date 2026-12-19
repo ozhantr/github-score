@@ -48,8 +48,10 @@ PHP 8.5 and GitHub CLI. No Composer runtime packages.
 ~~~sh
 php test.php
 phpunit tests
-phpstan analyse --level=5 src bin
+phpstan analyse --level=10 src bin
 REPORT_USER=your-login php bin/report.php
 ~~~
 
-The first command is offline and uses a temporary fake gh executable. The last command requires an authenticated gh session. CI uses PHPUnit 12 and PHPStan 2.
+The first command is offline and uses a temporary fake gh executable. The last command requires an authenticated gh session. CI uses PHPUnit 12, PHPStan 2 at level 10, PHP-CS-Fixer 3 and Rector 2.
+
+See [Contributing](CONTRIBUTING.md) for all checks, title conventions and the release process.
