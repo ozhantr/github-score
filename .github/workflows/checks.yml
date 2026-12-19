@@ -1,0 +1,20 @@
+name: PHP checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          tools: phpunit:12, phpstan:2
+          coverage: none
+      - run: php test.php
+      - run: phpunit tests
+      - run: phpstan analyse --level=5 --no-progress src bin
