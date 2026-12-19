@@ -41,6 +41,6 @@ final class Score
         $suggestions = implode("\n", array_slice($tips, 0, 3)) ?: 'All categories are capped.';
         return "# @$user · $score / 1000 · $rank\n\n$range UTC · Public activity · Formula v1\n\n"
             . "| Contribution | Count | Points |\n|:--|--:|--:|\n" . implode("\n", $rows)
-            . "\n\n## Next steps\n\n$suggestions\n\n## Profile badge · snapshot\n\n```md\n$badge\n```\n";
+            . "\n\n## Next steps\n\n$suggestions\n\n## Profile badge · snapshot\n\n$badge\n\nCopy this Markdown into your profile README.\n\n```md\n$badge\n```\n";
     }
 }
