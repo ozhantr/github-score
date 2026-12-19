@@ -9,7 +9,7 @@ require_once __DIR__ . '/../src/Score.php';
 
 final class ScoreTest extends TestCase
 {
-    private const METRICS = ['External merged PRs', 'External repositories', 'Active months',
+    private const array METRICS = ['External merged PRs', 'External repositories', 'Active months',
         'Repeat repositories', 'Commits', 'Reviewed PRs', 'Issues'];
 
     public function testCapsAndTiers(): void
