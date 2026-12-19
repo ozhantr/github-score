@@ -1,0 +1,25 @@
+name: PR title
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+  workflow_dispatch:
+permissions:
+  pull-requests: read
+jobs:
+  title:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Validate Conventional Commit title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            TITLE=$(gh pr view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json title --jq .title)
+          fi
+          pattern='^(feat|fix|perf|docs|test|refactor|style|build|ci|chore|revert)(\([a-zA-Z0-9._/-]+\))?!?: [^[:space:].]([^[:cntrl:]]*[^.[:space:]])?$'
+          if ! [[ "$TITLE" =~ $pattern ]]; then
+            echo '::error::Use a title such as fix(report): handle empty results. See CONTRIBUTING.md.'
+            exit 1
+          fi

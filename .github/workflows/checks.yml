@@ -7,14 +7,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: shivammathur/setup-php@v2
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.5'
-          tools: phpunit:12, phpstan:2
+          tools: phpunit:12, phpstan:2, php-cs-fixer:3, rector:2
           coverage: none
       - run: php test.php
       - run: phpunit tests
-      - run: phpstan analyse --level=5 --no-progress src bin
+      - run: phpstan analyse --level=10 --no-progress src bin
+      - run: php-cs-fixer fix --dry-run --diff --using-cache=no --rules=@PSR12,no_unused_imports .
+      - run: rector process --config=.github/rector.php --dry-run --no-progress-bar
