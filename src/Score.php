@@ -33,13 +33,42 @@ final class Score
                 $tips[] = "- $tip (next increase at $next).";
             }
         }
-        $rank = ['Starter', 'Bronze', 'Silver', 'Gold', 'Diamond', 'Legend'][min(5, intdiv($score, 200))];
-        if ($score >= 950) {
-            $rank = 'Legend';
+        $levels = [
+            0 => ['Starter', '64748B'],
+            200 => ['Bronze', 'B87333'],
+            400 => ['Silver', 'C0C0C0'],
+            600 => ['Gold', 'F5B301'],
+            800 => ['Diamond', '7C3AED'],
+            950 => ['Legend', 'DB2777'],
+        ];
+        $next = 'Max';
+        $nextColor = 'DB2777';
+        $message = 'Highest rank reached';
+        [$rank, $color] = $levels[0];
+        foreach ($levels as $threshold => [$name, $hex]) {
+            if ($score < $threshold) {
+                $next = $name;
+                $nextColor = $hex;
+                $gap = $threshold - $score;
+                $unit = $gap === 1 ? 'point' : 'points';
+                $message = "$gap $unit away from $next";
+                break;
+            }
+            [$rank, $color] = [$name, $hex];
         }
+        $percent = intdiv($score, 10);
+        $base = 'https://img.shields.io/badge';
+        $style = 'style=for-the-badge&logo=github&logoColor=white';
+        $header = "# GitHub Score\n\n### @$user · Last 365 days\n\n"
+            . "![$score / 1000 · $rank]($base/GitHub_Score-$score%2F1000-167865?$style) "
+            . "![Rank: $rank]($base/Rank-$rank-$color?$style) "
+            . "![Next: $next]($base/Next-$next-$nextColor?style=for-the-badge)\n\n"
+            . "### 🏆 $rank\n\n"
+            . "![$percent%](https://progress-bar.xyz/$percent/?width=600&color=E5A94F&suffix=%25)\n\n"
+            . "**$message**\n\n";
         $badge = "[![GitHub Score for @$user](https://img.shields.io/badge/GitHub_Score-$score%2F1000-167865)](https://github.com/ozhantr/github-score)";
         $suggestions = implode("\n", array_slice($tips, 0, 3)) ?: 'All categories are capped.';
-        return "# @$user · $score / 1000 · $rank\n\n$range UTC · Public activity · Formula v1\n\n"
+        return $header
             . "| Contribution | Count | Points |\n|:--|--:|--:|\n" . implode("\n", $rows)
             . "\n\n## Next steps\n\n$suggestions\n\n## Profile badge · snapshot\n\n$badge\n\nCopy this Markdown into your profile README.\n\n```md\n$badge\n```\n";
     }
