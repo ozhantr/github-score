@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/ozhantr/github-score/compare/v1.0.0...v1.0.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **report:** render the profile badge above its Markdown snippet ([#4](https://github.com/ozhantr/github-score/issues/4)) ([ed8ffbb](https://github.com/ozhantr/github-score/commit/ed8ffbb5710863e7378207eff5d11372d348d02d))
+
 ## 1.0.0 (2026-12-19)
 
 ### Features
